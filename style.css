@@ -50,5 +50,5 @@ box-shadow: 0 0 0 1px #a8c9ff59, 0 0 18px 2px #a8c9ff73, 0 0 42px 6px #a8c9ff38;
 .stats div{border:1px solid #344056;border-radius:18px;padding:22px 24px;background:linear-gradient(150deg,#141c2e,#10151f)}
 .stats b{display:block;font-size:clamp(2.2rem,4vw,3rem);font-weight:700;letter-spacing:-.05em;line-height:1;margin-bottom:8px;background:linear-gradient(110deg,#e0edff 0%,#9ec3ff 54%,#9a9dff 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .stats span{color:var(--muted);font-size:.93rem}
-@media(max-width:940px){.about-grid{grid-template-columns:1fr;gap:28px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:940px){.about-grid{grid-template-columns:1fr;gap:28px}}
 @media(max-width:660px){.stats{grid-template-columns:1fr}.about-copy p{font-size:1rem}}
