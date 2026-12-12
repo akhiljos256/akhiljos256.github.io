@@ -52,3 +52,6 @@ box-shadow: 0 0 0 1px #a8c9ff59, 0 0 18px 2px #a8c9ff73, 0 0 42px 6px #a8c9ff38;
 .stats span{color:var(--muted);font-size:.93rem}
 @media(max-width:940px){.about-grid{grid-template-columns:1fr;gap:28px}}
 @media(max-width:660px){.stats{grid-template-columns:1fr}.about-copy p{font-size:1rem}}
+
+.icon-btn{width:46px;padding:0}
+.hero .lede{max-width:520px}
