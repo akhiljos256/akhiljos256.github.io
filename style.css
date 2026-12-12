@@ -56,3 +56,4 @@ box-shadow: 0 0 0 1px #a8c9ff59, 0 0 18px 2px #a8c9ff73, 0 0 42px 6px #a8c9ff38;
 .icon-btn{width:46px;padding:0}
 .hero .lede{max-width:520px}
 .hero h1.title3{font-size:clamp(3rem,5.4vw,5.2rem)}
+.about-name{font-size:clamp(1.6rem,2.6vw,2.1rem);font-weight:720;letter-spacing:-.035em;margin:0 0 6px;color:var(--ink)}.about-copy .about-role{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(.92rem,1.4vw,1.08rem);color:#e3ebff;letter-spacing:.01em;margin:0 0 26px}
