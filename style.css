@@ -67,3 +67,12 @@ box-shadow: 0 0 0 1px #a8c9ff59, 0 0 18px 2px #a8c9ff73, 0 0 42px 6px #a8c9ff38;
 @media(max-width:660px){.nav-avatar{display:none}nav{gap:14px;font-size:.84rem}.nav-contact{padding:6px 12px}}
 @media(max-width:400px){nav{gap:11px;font-size:.8rem}.brand.term{font-size:.98rem}}
 @media(max-width:440px){.nav-about{display:none}}
+.career{background:radial-gradient(ellipse at 50% 80%,#fff4e0,#f3c98b 100%)}
+.match{width:min(78%,330px);background:#fffdf8;border-radius:15px;padding:16px 18px 18px;box-shadow:0 22px 44px #8a5a1640;transform:translateY(16px) rotate(-3deg);color:#3a2a12}
+.match-top{display:flex;justify-content:space-between;align-items:center;font-size:.95rem}.match-top span{font:700 .72rem/1 ui-monospace,monospace;background:#1f7a4d;color:#fff;padding:5px 8px;border-radius:20px}
+.match-bar{height:6px;border-radius:6px;background:#f1e4cc;margin:11px 0 12px}.match-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#f0a43a,#1f7a4d)}
+.match-rows{display:grid;gap:6px}.match-rows div{display:flex;align-items:center;gap:7px;font-size:.74rem;background:#f8f1e3;border-radius:7px;padding:6px 8px}.match-rows i{width:6px;height:6px;border-radius:50%;background:#1f7a4d}.match-rows em{margin-left:auto;font-style:normal;font:600 .62rem ui-monospace,monospace;color:#1f7a4d}.match-rows .gap i{background:#c0563a}.match-rows .gap em{color:#c0563a}
+.credex{background:radial-gradient(ellipse at 50% 85%,#dff7ee,#7fcdb1 100%);display:grid;align-content:center;justify-items:center;gap:12px}
+.ccard{width:min(68%,280px);aspect-ratio:1.586;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;color:#eafff6;background:linear-gradient(135deg,#0f3d33 0%,#16624f 55%,#0b2a24 100%);box-shadow:0 22px 40px #0b3a2f55,inset 0 1px 0 #ffffff30;transform:translateY(10px) rotate(4deg)}
+.ccard-top{display:flex;justify-content:space-between;font:800 .72rem/1 ui-monospace,monospace;letter-spacing:.12em}.ccard-num{font:600 1.05rem ui-monospace,monospace;letter-spacing:.12em}.ccard-bottom{display:flex;justify-content:space-between;align-items:end;font-size:.74rem}.ccard-bottom b{font-size:1.05rem}
+.cpill{font:600 .72rem/1 ui-monospace,monospace;background:#0f3d33;color:#dff7ee;padding:7px 11px;border-radius:20px;transform:translateY(10px)}
