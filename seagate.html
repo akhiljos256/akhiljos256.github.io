@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1118">
+<meta name="description" content="Case study: migrating 5,000+ users from four Cisco CUCM clusters to Zoom Phone with AudioCodes SBC carrier routing.">
+<title>Cisco CUCM to Zoom Phone | Akhil Jose</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<style>
+.cs{padding:64px 0 90px}
+.mono{font-family:"JetBrains Mono","Cascadia Code",ui-monospace,Consolas,monospace}
+.back{display:inline-flex;gap:8px;color:#9ec3ff;text-decoration:none;font-size:.85rem;margin-bottom:34px}
+.back:hover{color:#fff}
+.cs .kicker{font-size:.78rem;letter-spacing:.08em;color:#9ec3ff;margin:0 0 16px}
+.cs h1{font-size:clamp(2.5rem,5.6vw,4.6rem);line-height:1;letter-spacing:-.045em;margin:0 0 22px}
+.cs .lede{max-width:760px;color:var(--muted);font-size:1.13rem;margin:0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:40px 0 0}
+.facts div{border:1px solid var(--line);border-radius:13px;padding:16px 18px;background:#111620}
+.facts b{display:block;font-size:1.5rem;letter-spacing:-.02em}
+.facts span{font-size:.78rem;color:var(--muted)}
+.cs h2{font-size:1rem;font-weight:600;color:#c9d3e3;margin:72px 0 8px}
+.cs h2 + .sub{color:#7f8aa0;font-size:.88rem;margin:0 0 20px}
+.diagram{border:1px solid var(--line);border-radius:16px;background:#0f131b radial-gradient(#ffffff10 1px,transparent 1px) 0 0/22px 22px;overflow-x:auto}
+.diagram svg{display:block;min-width:900px;width:100%;height:auto}
+.diagram .live{stroke-dasharray:5 5;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-20}}
+@media(prefers-reduced-motion:reduce){.diagram .live{animation:none}}
+.scroll-hint{display:none;font-size:.72rem;color:#7f8aa0;margin:8px 0 0}
+.points{list-style:none;margin:0;padding:0;display:grid;gap:14px;max-width:960px}
+.points li{position:relative;padding-left:26px;color:#cdd6e6;font-size:1.02rem;line-height:1.6}
+.points li::before{content:"›";position:absolute;left:4px;top:-1px;color:#9ec3ff;font-weight:700;font-size:1.1rem}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.steps div{border:1px solid var(--line);border-radius:13px;padding:18px;background:#111620}
+.steps i{font-style:normal;font-size:.75rem;color:#9ec3ff}
+.steps b{display:block;margin:8px 0 6px;font-size:1rem}
+.steps p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.5}
+.rule{margin:16px 0 0;font-size:.85rem;color:#7fe0b4}
+.map{width:100%;max-width:760px;border-collapse:collapse;font-size:.92rem}
+.map th{text-align:left;font-weight:600;font-size:.74rem;letter-spacing:.06em;color:#7f8aa0;padding:0 14px 10px 0;border-bottom:1px solid var(--line)}
+.map td{padding:11px 14px 11px 0;border-bottom:1px solid #ffffff0d;color:#cdd6e6}
+.map td:first-child{color:#8fb4ff}
+.issues{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.issue{border:1px solid var(--line);border-radius:15px;padding:22px 24px;background:#111620}
+.issue h3{font-size:1.08rem;margin:0 0 14px}
+.issue dl{margin:0;display:grid;gap:10px}
+.issue dt{font-size:.7rem;letter-spacing:.08em;color:#9ec3ff}
+.issue dd{margin:2px 0 0;color:#cdd6e6;font-size:.93rem;line-height:1.55}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{font-size:.78rem;padding:6px 11px;border:1px solid var(--line);border-radius:7px;background:#141a25;color:#d6deeb}
+.note{margin-top:56px;font-size:.78rem;color:#6f7a90}
+@media(max-width:900px){.facts,.steps{grid-template-columns:1fr 1fr}.issues{grid-template-columns:1fr}.scroll-hint{display:block}}
+@media(max-width:480px){.cs{padding-top:40px}.facts b{font-size:1.25rem}.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav-inner">
+<a class="brand term" href="index.html" aria-label="Akhil Jose, home"><span class="chev" aria-hidden="true">›</span><span>akhil</span><span class="cursor" aria-hidden="true"></span></a>
+<nav aria-label="Main navigation"><a class="nav-about" href="index.html#about">About</a><a href="index.html#work">Work</a><a href="index.html#experience">Experience</a><a class="nav-contact" href="index.html#contact">Contact</a></nav>
+</div></header>
+<main class="cs"><div class="wrap">
+<a class="back mono" href="index.html#work">‹ cd ../work</a>
+<p class="kicker mono">CASE STUDY · SEAGATE TECHNOLOGY · ENTERPRISE VOICE</p>
+<h1>Cisco CUCM to Zoom Phone.</h1>
+<p class="lede">A global migration of 5,000+ users from four regional Cisco CUCM clusters to one Zoom Phone platform, with carrier calls routed through AudioCodes SBCs. I was one of five engineers on the enterprise voice team that delivered it.</p>
+<div class="facts">
+<div><b>5,000+</b><span>users migrated</span></div>
+<div><b>4 → 1</b><span>CUCM clusters consolidated</span></div>
+<div><b>3 regions</b><span>APAC · EMEA · U.S.</span></div>
+<div><b>1,500+</b><span>test calls to resolve audio quality</span></div>
+</div>
+
+<h2 class="mono">$ architecture</h2>
+<p class="sub">Simplified view. Addresses, carriers and site details are omitted.</p>
+<div class="diagram" role="img" aria-label="Before: Cisco phones and Jabber registered to four CUCM clusters, calls left through MGCP gateways over PRI and ISDN to the PSTN. After: Zoom clients on Zoom Phone, calls routed over SIP with TLS and SRTP through AudioCodes SBCs to the carrier SIP trunk and the PSTN. Users and extensions sync from Active Directory.">
+<svg viewBox="0 0 1120 560" font-family="Inter,Segoe UI,sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#6f86b4"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7fe0b4"/></marker>
+</defs>
+<g font-family="JetBrains Mono,Consolas,monospace" font-size="12" letter-spacing="1.5">
+<text x="30" y="40" fill="#7f8aa0">BEFORE · CISCO</text>
+<text x="30" y="296" fill="#7fe0b4">AFTER · ZOOM PHONE</text>
+</g>
+<!-- before row -->
+<g opacity=".72">
+<g stroke="#3a4558" fill="#141923">
+<rect x="30" y="60" width="170" height="78" rx="11"/><rect x="250" y="60" width="190" height="78" rx="11"/><rect x="490" y="60" width="180" height="78" rx="11"/><rect x="720" y="60" width="160" height="78" rx="11"/>
+</g>
+<g fill="#eef2fa" font-size="15" font-weight="700" text-anchor="middle">
+<text x="115" y="94">Cisco phones</text><text x="345" y="94">Cisco CUCM</text><text x="580" y="94">MGCP gateways</text><text x="800" y="94">PRI / ISDN</text>
+</g>
+<g fill="#97a3b8" font-size="12" text-anchor="middle">
+<text x="115" y="116">desk phones · Jabber</text><text x="345" y="116">4 regional clusters</text><text x="580" y="116">call agent controls gateway</text><text x="800" y="116">circuit trunks</text>
+</g>
+<g stroke="#56637c" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#ah)" fill="none"><path d="M200 99H244"/><path d="M440 99H484"/><path d="M670 99H714"/><path d="M880 99Q920 99 936 180"/></g>
+</g>
+<!-- pstn -->
+<rect x="940" y="180" width="150" height="110" rx="12" fill="#161c28" stroke="#5a6a88"/>
+<text x="1015" y="232" fill="#eef2fa" font-size="17" font-weight="700" text-anchor="middle">PSTN</text>
+<text x="1015" y="254" fill="#97a3b8" font-size="12" text-anchor="middle">public phone network</text>
+<!-- transitions -->
+<g font-family="JetBrains Mono,Consolas,monospace" font-size="11.5" fill="#f2c16b">
+<g stroke="#f2c16b" stroke-width="1.4" stroke-dasharray="3 5" marker-end="url(#ah)"><path d="M345 142V316"/><path d="M580 142V316"/><path d="M800 142V316"/></g>
+<rect x="268" y="206" width="154" height="26" rx="13" fill="#1d1a12" stroke="#6b5522"/><text x="345" y="223" text-anchor="middle">consolidated</text>
+<rect x="497" y="206" width="166" height="26" rx="13" fill="#1d1a12" stroke="#6b5522"/><text x="580" y="223" text-anchor="middle">MGCP → SIP (CUBE)</text>
+<rect x="727" y="206" width="146" height="26" rx="13" fill="#1d1a12" stroke="#6b5522"/><text x="800" y="223" text-anchor="middle">numbers ported</text>
+</g>
+<!-- after row -->
+<g fill="#121a1f" stroke="#2f6b57">
+<rect x="30" y="320" width="170" height="86" rx="11"/><rect x="250" y="320" width="190" height="86" rx="11" stroke="#3d8d72"/><rect x="490" y="320" width="180" height="86" rx="11" stroke="#3d8d72"/><rect x="720" y="320" width="160" height="86" rx="11"/>
+</g>
+
+<g fill="#eef2fa" font-size="15" font-weight="700">
+<text x="115" y="348" text-anchor="middle">Zoom clients</text><text x="345" y="348" text-anchor="middle">Zoom Phone</text><text x="580" y="348" text-anchor="middle">AudioCodes SBC</text><text x="800" y="348" text-anchor="middle">Carrier SIP trunk</text>
+</g>
+<g fill="#9fb3ad" font-size="12" text-anchor="middle">
+<text x="115" y="372">softphone · mobile</text><text x="115" y="390">desk where required</text>
+<text x="345" y="372">sites · calling policies</text><text x="345" y="390">dial plans · E911</text>
+<text x="580" y="372">BYOC edge</text><text x="580" y="390">routing · normalization</text>
+<text x="800" y="372">existing carrier</text><text x="800" y="390">ported DIDs</text>
+</g>
+<g stroke="#7fe0b4" stroke-width="1.6" fill="none" marker-end="url(#ahg)"><path class="live" d="M200 363H244"/><path class="live" d="M440 363H484"/><path class="live" d="M670 363H714"/><path class="live" d="M880 363Q920 363 936 294"/></g>
+<g font-family="JetBrains Mono,Consolas,monospace" font-size="11" fill="#7fe0b4" text-anchor="middle"><text x="462" y="354">TLS</text><text x="462" y="384">SRTP</text><text x="692" y="354">SIP</text></g>
+<!-- identity -->
+<rect x="250" y="462" width="190" height="70" rx="11" fill="#131826" stroke="#3f5b9a"/>
+<text x="345" y="492" fill="#eef2fa" font-size="15" font-weight="700" text-anchor="middle">Active Directory</text>
+<text x="345" y="512" fill="#97a3b8" font-size="12" text-anchor="middle">LDAP sync · Azure AD SSO</text>
+<path d="M345 462V412" stroke="#8fb4ff" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#ah)"/>
+<text x="356" y="442" fill="#8fb4ff" font-family="JetBrains Mono,Consolas,monospace" font-size="11">users · extensions</text>
+</svg>
+</div>
+<p class="scroll-hint mono">← scroll the diagram →</p>
+
+<h2 class="mono">$ what I did</h2>
+<p class="sub">Enterprise voice team · with data and routing, telco, AudioCodes, Zoom and Cisco TAC</p>
+<ul class="points">
+<li>Migrated user identity from LDAP / Active Directory into Zoom Phone, then cleaned the directory: stale accounts, dormant numbers and orphaned extensions were removed so only active, billable numbers moved to the carrier.</li>
+<li>Built the device inventory cluster by cluster and device pool by device pool, identifying which Cisco SIP phones could be re-provisioned for Zoom. Most users moved to softphones; desk phones stayed only where required, such as emergency and server-room lines.</li>
+<li>Moved legacy MGCP gateways to SIP on CUBE with Cisco TAC, running the SIP trunk in parallel with MGCP so service never dropped during the change.</li>
+<li>Translated CUCM call control into Zoom sites, calling policies and dial plans, consolidating four regional clusters into one centrally routed platform with role-based administration.</li>
+<li>Validated every pilot group on temporary numbers before porting: inbound and outbound calls, SIP trunk, TLS/SRTP encryption and voicemail.</li>
+<li>Ran 1,500+ test calls across regions to isolate a choppy-audio and failed-call issue, and traced it to SBC bandwidth under concurrent load.</li>
+</ul>
+
+<h2 class="mono">$ rollout sequence</h2>
+<p class="sub">Region by region, site by site. APAC moved last as the largest and most business-sensitive.</p>
+<div class="steps">
+<div><i class="mono">01</i><b>Identity</b><p>Users, email identity, directory sync, roles and internal extensions.</p></div>
+<div><i class="mono">02</i><b>Routing</b><p>Sites, outbound policies, dial-plan normalization, emergency addresses and SBC connectivity.</p></div>
+<div><i class="mono">03</i><b>Pilot</b><p>Small groups on temporary numbers to test calling, trunks, encryption and voicemail.</p></div>
+<div><i class="mono">04</i><b>Number porting</b><p>DIDs ported with the carrier and AudioCodes in batches, after hours, in change windows.</p></div>
+</div>
+<p class="rule mono">› Identity and routing exist before external connectivity is switched.</p>
+
+<h2 class="mono">$ call-control mapping</h2>
+<p class="sub">How CUCM concepts were carried into Zoom Phone.</p>
+<table class="map">
+<thead><tr><th class="mono">CISCO CUCM</th><th class="mono">ZOOM PHONE</th></tr></thead>
+<tbody>
+<tr><td>Partition</td><td>Site / policy group</td></tr>
+<tr><td>Calling search space</td><td>Outbound calling policy</td></tr>
+<tr><td>Device pool</td><td>Site + emergency address + network region</td></tr>
+<tr><td>Route pattern</td><td>Dial-plan policy</td></tr>
+<tr><td>Local gateway</td><td>SIP trunk / SBC</td></tr>
+</tbody>
+</table>
+
+<h2 class="mono">$ key challenges</h2>
+<p class="sub">Two problems that shaped the project.</p>
+<div class="issues">
+<article class="issue"><h3>Legacy MGCP gateways</h3><dl>
+<dt class="mono">PROBLEM</dt><dd>MGCP is a centralized protocol: CUCM makes every call decision and the gateway only executes. It is tied to CUCM and cannot connect to cloud SIP platforms.</dd>
+<dt class="mono">APPROACH</dt><dd>Built SIP trunks on CUBE alongside the live MGCP gateways, moving call routing from PRI/ISDN circuits to SIP with local routing decisions and TLS/SRTP support.</dd>
+<dt class="mono">RESULT</dt><dd>A SIP edge ready for Zoom and the AudioCodes SBCs, cut over without a service outage.</dd>
+</dl></article>
+<article class="issue"><h3>Choppy and failed calls</h3><dl>
+<dt class="mono">PROBLEM</dt><dd>After cutover, some calls in one region were unclear, choppy or failed to connect, with no obvious pattern.</dd>
+<dt class="mono">APPROACH</dt><dd>Ran 1,500+ test calls and correlated failures with call volume. Issues appeared only when many calls ran at once: a bandwidth limit, not a routing fault.</dd>
+<dt class="mono">RESULT</dt><dd>Raised the region’s minimum bandwidth allocation and aligned the change with AudioCodes. Call quality stabilized.</dd>
+</dl></article>
+</div>
+
+<h2 class="mono">$ stack</h2>
+<ul class="tags mono">
+<li>Cisco CUCM</li><li>CUBE</li><li>MGCP</li><li>SIP</li><li>TLS / SRTP</li><li>AudioCodes SBC</li><li>Zoom Phone</li><li>BYOC</li><li>Active Directory / LDAP</li><li>Azure AD SSO</li><li>Dial plans</li><li>Number porting</li><li>E911</li>
+</ul>
+<p class="note">Details are generalized to protect employer information.</p>
+</div></main>
+</body>
+</html>
