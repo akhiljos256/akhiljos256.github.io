@@ -112,3 +112,38 @@ box-shadow: 0 0 0 1px #a8c9ff59, 0 0 18px 2px #a8c9ff73, 0 0 42px 6px #a8c9ff38;
 .c2 .f-meta{font:400 .82rem "JetBrains Mono","Cascadia Code",ui-monospace,Consolas,monospace;color:#9aa5ba}
 .c2 .f-meta a{color:#c9d3e3}
 @media(max-width:820px){.c2-cards{grid-template-columns:1fr;max-width:440px}.c2{padding-top:80px}.c2 footer{margin-top:80px;flex-direction:column;align-items:flex-start}}
+.xp{position:relative;display:grid;gap:18px;padding-left:34px}
+.xp::before{content:"";position:absolute;left:8px;top:28px;bottom:28px;width:1px;background:linear-gradient(#8fb4ff66,#2a3344 70%,transparent)}
+.x-role{position:relative;border:1px solid #2a3344;border-radius:15px;background:#111620;transition:border-color .25s,box-shadow .25s}
+.x-role::before{content:"";position:absolute;left:-32px;top:38px;width:12px;height:12px;border-radius:50%;border:2px solid #8fb4ff;background:#0d1118;box-sizing:border-box}
+.x-role[open]{border-color:#3f5f96;box-shadow:inset 3px 0 0 #8fb4ff}
+.x-role[open]::before{background:#8fb4ff;box-shadow:0 0 0 4px #8fb4ff22}
+.x-role:hover{border-color:#4d6184}
+.x-role summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px 1fr auto 20px;gap:20px;align-items:start;padding:24px 26px}
+.x-role summary::-webkit-details-marker{display:none}
+.x-logo{width:64px;height:64px;border-radius:14px;background:#0b0f17;border:1px solid #2a3344;display:grid;place-items:center}
+.x-logo img{width:34px;height:34px}
+.x-mono{font:800 1.6rem/1 "JetBrains Mono",ui-monospace,Consolas,monospace;color:#c9d3e3}
+.x-head{display:grid;gap:4px;min-width:0}
+.x-title{font-size:1.28rem;font-weight:680;letter-spacing:-.02em;color:#f5f7ff}
+.x-co{color:#d2ddf3;font-size:.98rem}
+.x-sum{color:var(--muted);font-size:.95rem;margin-top:6px;line-height:1.55}
+.x-dates{font:500 .84rem "JetBrains Mono","Cascadia Code",ui-monospace,Consolas,monospace;color:#a6b4cc;white-space:nowrap;padding-top:4px}
+.x-chev{width:10px;height:10px;margin-top:9px;border-right:2px solid #8fb4ff;border-bottom:2px solid #8fb4ff;transform:rotate(45deg);transition:transform .25s}
+.x-role[open] .x-chev{transform:rotate(-135deg);margin-top:13px}
+.x-body{border-top:1px solid #222a38;padding:22px 26px 24px 110px;animation:xin .3s ease}
+@keyframes xin{from{opacity:0;transform:translateY(-4px)}}
+.x-metrics{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.x-metrics div{border:1px solid #2a3344;border-radius:11px;padding:11px 18px;background:#0d121b;text-align:center;min-width:150px}
+.x-metrics b{display:block;font:700 1.15rem "JetBrains Mono","Cascadia Code",ui-monospace,Consolas,monospace;color:#f5f7ff}
+.x-metrics span{font-size:.78rem;color:var(--muted)}
+.x-points{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.x-points li{position:relative;padding-left:22px;color:#cdd6e6;line-height:1.6}
+.x-points li::before{content:"›";position:absolute;left:3px;top:-1px;color:#8fb4ff;font-weight:700;font-size:1.1rem}
+.x-link{display:inline-block;margin-top:16px}
+.x-tags{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.x-tags li{font:500 .76rem "JetBrains Mono","Cascadia Code",ui-monospace,Consolas,monospace;padding:6px 10px;border:1px solid #2a3344;border-radius:7px;background:#141a25;color:#d6deeb}
+@media(prefers-reduced-motion:reduce){.x-body{animation:none}}
+@media(max-width:760px){.xp{padding-left:0}.xp::before,.x-role::before{display:none}.x-role summary{grid-template-columns:48px 1fr 14px;gap:14px;padding:18px}.x-logo{width:48px;height:48px;border-radius:12px}.x-logo img{width:26px;height:26px}.x-logo{grid-column:1;grid-row:1/span 2}.x-head{grid-column:2;grid-row:1}.x-dates{grid-column:2;grid-row:2;padding:0;font-size:.76rem}.x-chev{grid-column:3;grid-row:1}.x-sum{display:none}.x-body{padding:18px}.x-metrics div{min-width:0;flex:1 1 40%}.x-title{font-size:1.08rem}}
+.x-role summary{font-weight:400}.x-co{font-weight:500}.x-sum{font-weight:400}
+.x-link{display:inline-block;margin-top:16px;color:#8fb4ff;font-weight:600;text-decoration:none;border-bottom:1px solid #8fb4ff66}.x-link:hover{color:#fff;border-color:#fff}
